@@ -58,6 +58,13 @@ ok("concurrency", outs.count("confirmed")==1000)
 ok("non_dict_claim", st([42]) == "unverified")
 big=[{"text":"n%d"%i,"predicate":"eq_num","observed":i,"expected":i} for i in range(1000)]
 ok("big_batch", check(big)["status"]=="confirmed")
-bad=[n for n,v in C if not v]
-print(json.dumps({"checks":len(C),"passed":len(C)-len(bad),"failed":len(bad),"failures":bad[:20]},indent=2))
-sys.exit(0 if not bad else 1)
+def test_every_adversarial_check_passes():
+    bad = [n for n, v in C if not v]
+    assert not bad, bad
+
+
+if __name__ == "__main__":
+    bad = [n for n, v in C if not v]
+    print(json.dumps({"checks": len(C), "passed": len(C) - len(bad), "failed": len(bad),
+                      "failures": bad[:20]}, indent=2))
+    sys.exit(0 if not bad else 1)

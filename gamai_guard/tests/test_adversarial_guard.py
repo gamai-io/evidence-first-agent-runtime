@@ -38,6 +38,12 @@ true_sha=hashlib.sha256(open("/bin/true","rb").read()).hexdigest()
 r=run_pinned("/bin/true", true_sha)
 r2=run_pinned("/bin/true", "0"*64)
 ok("pinned_wrong_hash", r2.get("ok") is False)
-bad=[n for n,v in C if not v]
-print({"checks":len(C),"passed":len(C)-len(bad),"failed":len(bad),"failures":bad[:20]})
-sys.exit(0 if not bad else 1)
+def test_every_adversarial_check_passes():
+    bad = [n for n, v in C if not v]
+    assert not bad, bad
+
+
+if __name__ == "__main__":
+    bad = [n for n, v in C if not v]
+    print({"checks": len(C), "passed": len(C) - len(bad), "failed": len(bad), "failures": bad[:20]})
+    sys.exit(0 if not bad else 1)

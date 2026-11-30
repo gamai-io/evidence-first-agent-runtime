@@ -59,9 +59,15 @@ us = proofgate.evaluate({"text": "us total", "observed": "2,400.00",
 ok("us money confirmed", us["status"] == "confirmed", str(us))
 
 
-passed = sum(1 for c in checks if c["ok"])
-for c in checks:
-    print(("PASS " if c["ok"] else "FAIL ") + c["name"] + (
-        " — " + c["detail"] if c["detail"] else ""))
-print("%d/%d passed" % (passed, len(checks)))
-raise SystemExit(0 if passed == len(checks) else 1)
+def test_every_provenance_check_passes():
+    failed = [c["name"] for c in checks if not c["ok"]]
+    assert not failed, failed
+
+
+if __name__ == "__main__":
+    passed = sum(1 for c in checks if c["ok"])
+    for c in checks:
+        print(("PASS " if c["ok"] else "FAIL ") + c["name"] + (
+            " — " + c["detail"] if c["detail"] else ""))
+    print("%d/%d passed" % (passed, len(checks)))
+    raise SystemExit(0 if passed == len(checks) else 1)
