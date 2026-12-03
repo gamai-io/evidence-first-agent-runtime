@@ -43,8 +43,6 @@ class ProofgateGaps(unittest.TestCase):
         signed["evidence_sha256"] = evidence_hash(signed)
         self.assertFalse(verify_hmac(signed, b"k")["ok"], "unsigned hash was accepted after recompute")
 
-    @unittest.skip("needs proofgate-runtime rc_zero bool guard, not in 0.3.0 "
-                   "(int(False) == 0, so False is accepted as exit code 0)")
     def test_rc_zero_rejects_bool_false(self):
         report = check([{"predicate": "rc_zero", "observed": False}])
         self.assertFalse(report["ok"], "bool False was coerced to int 0 and accepted as rc_zero")
@@ -120,8 +118,6 @@ class EvidenceGaps(unittest.TestCase):
 
 
 class WrapperGaps(unittest.TestCase):
-    @unittest.skip("needs gamai-trust verify_claims attested gate "
-                   "(GAMA_TRUST_EVIDENCE_KEY/GAMA_TRUST_EVIDENCE_SOURCE), not in 0.3.5")
     def test_verify_claims_uses_attested_gate_when_key_configured(self):
         import gamai_trust
         import os
@@ -149,11 +145,10 @@ class WrapperGaps(unittest.TestCase):
 
 
 class ExternalSignerGaps(unittest.TestCase):
-    @unittest.skip("needs proofgate-runtime check_attested_ed25519, not in 0.3.0")
     def test_ed25519_private_key_stays_outside_verifier(self):
         import base64
         from proofgate_runtime.claims import _canon
-        from proofgate import check_attested_ed25519  # noqa: F401 - absent upstream
+        from proofgate_runtime import check_attested_ed25519
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
         from cryptography.hazmat.primitives import serialization
 

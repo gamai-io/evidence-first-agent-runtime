@@ -1,7 +1,5 @@
 # Changelog
 
-## Unreleased
-
 ### Added
 
 - Ported the trust-layer 0.4.0 regression work from `feat/trust-layer-v0.4`
@@ -41,6 +39,15 @@
 - New `tests/test_installed_components.py` pins the component contracts this
   harness relies on (25 passed, 2 skipped).
 - Migration notes: `docs/MIGRATION.md`.
+
+## Unreleased
+
+- **The three trust-gap tests are no longer skipped.** They waited on functions that did not exist upstream;
+  `proofgate-runtime 0.3.14` adds `rc_zero` boolean rejection and `check_attested_ed25519`, and
+  `gamai-trust 0.4.5` adds the attested gate in `verify_claims`. With those installed the suite is
+  **39 passed, 0 skipped** (it was 36 passed, 3 skipped), and `repro.sh` still says OK.
+- Dependency pins in `requirements-vendored.txt` move from commits to released versions
+  (`proofgate-runtime>=0.3.14`, `gamai-trust>=0.4.5`), plus `cryptography` for the Ed25519 case.
 
 ## 0.2.0 - 2026-10-22
 
