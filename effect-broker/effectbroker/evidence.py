@@ -27,6 +27,31 @@ class Evidence:
                 f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
         return rec
 
+    def load(self) -> bool:
+        """Load records from disk and verify the full chain. Never raises."""
+        if not self.path or not os.path.exists(self.path):
+            return False
+        records = []
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line:
+                        records.append(json.loads(line))
+        except (OSError, ValueError):
+            return False
+        prev = "0" * 64
+        for rec in records:
+            body = {k: v for k, v in rec.items() if k != "hash"}
+            if body.get("prev_hash") != prev:
+                return False
+            if hashlib.sha256(canon(body)).hexdigest() != rec.get("hash"):
+                return False
+            prev = rec["hash"]
+        self.records = records
+        self.prev_hash = prev
+        return True
+
     def chain_valid(self):
         prev = "0" * 64
         for rec in self.records:

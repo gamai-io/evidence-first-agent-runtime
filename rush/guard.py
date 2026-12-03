@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 DESTRUCTIVE = [
     (re.compile(r"\brm\s+(?:-\S+\s+)*-(?=[a-zA-Z]*[rf])[a-zA-Z]*[rf][a-zA-Z]*\s+(?:/|/\*|~|\$HOME)(?:\s|$)"), "recursive delete of root/home"),
+    (re.compile(r"\brm\s+(?:-[A-Za-z]+\s+|--\s+)*(?:/|/\*|~/?|\"?\$HOME\"?)(?:\s|$)"), "recursive delete of root/home (variants)"),
+    (re.compile(r"\brm\s+(?:-[A-Za-z]+\s+|--\s+)*/(?:home|root|etc|usr|var|bin|sbin|lib|opt|srv|boot|dev|proc|sys)(?:/|\s|$)"), "recursive delete of system path"),
     (re.compile(r"\bmkfs(\.\w+)?\b"), "filesystem format"),
     (re.compile(r"\bdd\b[^\n]*\bof=/dev/(sd|nvme|vd)"), "raw disk write"),
     (re.compile(r":\(\)\s*\{\s*:\|:&\s*\};:"), "fork bomb"),

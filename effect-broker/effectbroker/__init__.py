@@ -16,6 +16,7 @@ from .core import (  # noqa: F401
     Stale,
     digest,
     digest_bytes,
+    file_killswitch,
     verdict_for,
 )
 from .signing import Ed25519Signer, Ed25519Verifier, HmacSigner  # noqa: F401

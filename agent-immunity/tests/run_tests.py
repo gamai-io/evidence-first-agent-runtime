@@ -200,7 +200,8 @@ def taint_monotonic_parent():
 @test
 def taint_missing_parent_ignored():
     d = store.taint_write("t", "x", "agent", "verified", parents=["does-not-exist"])
-    assert d["taint"] == "clean"
+    # A model/agent may not self-promote; missing parent must not launder trust.
+    assert d["taint"] == "untrusted"
 
 
 @test
