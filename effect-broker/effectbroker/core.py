@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -71,6 +72,7 @@ class Intent:
             "expected": self.expected,
             "deadline_s": self.deadline_s,
             "idempotency_key": self.idempotency_key,
+            "claimed_at": self.claimed_at,
         }
 
     def hash(self) -> str:
@@ -142,6 +144,15 @@ class Policy:
     max_deadline_s: float = 60.0
 
 
+def file_killswitch(path: str) -> Callable[[], bool]:
+    """Return a live-check for a kill switch that is active when *path* exists.
+
+    Keep this path outside the agent workspace and writable only by the
+    operator/service manager.
+    """
+    return lambda: not os.path.exists(path)
+
+
 def verdict_for(claim_status: str, truth_ok: bool, verifiable: bool = True) -> str:
     if not verifiable:
         return "unverifiable"
@@ -161,12 +172,16 @@ class Broker:
         signer: Any = None,
         now: Optional[Callable[[], float]] = None,
         evidence=None,
+        probe_adapters: Optional[Dict[str, Any]] = None,
+        killswitch: Optional[Callable[[], bool]] = None,
     ):
         self.adapters = adapters
         self.policy = policy or Policy()
         self.signer = signer or HmacSigner(key)
         self.now = now or time.time
         self.evidence = evidence
+        self.probe_adapters = probe_adapters or {}
+        self.killswitch = killswitch
         self._grants: Dict[str, Dict[str, Any]] = {}
         self._effects: Dict[str, Dict[str, Any]] = {}
         self._tokens: Dict[str, Dict[str, Any]] = {}
@@ -183,7 +198,12 @@ class Broker:
         if self.evidence is not None:
             self.evidence.append({"schema": SCHEMA, "kind": kind, "alg": self.signer.alg, **fields})
 
+    def _ensure_live(self) -> None:
+        if self.killswitch is not None and not self.killswitch():
+            raise PolicyDenied("kill switch active")
+
     def authorize(self, intent: Intent) -> Grant:
+        self._ensure_live()
         if intent.action not in self.adapters:
             raise PolicyDenied("action not allowed: %s" % intent.action)
         if intent.deadline_s <= 0 or intent.deadline_s > self.policy.max_deadline_s:
@@ -214,6 +234,7 @@ class Broker:
         return state
 
     def execute(self, grant: Grant, payload: Dict[str, Any]) -> Effect:
+        self._ensure_live()
         state = self._grant_state(grant)
         intent = state["intent"]
         if intent.idempotency_key and intent.idempotency_key in self._idem:
@@ -233,10 +254,12 @@ class Broker:
         return effect
 
     def probe(self, intent: Intent, effect: Optional[Effect] = None) -> Dict[str, Any]:
-        adapter = self.adapters[intent.action]
+        # Independent probe takes precedence over the executing adapter.
+        adapter = self.probe_adapters.get(intent.action) or self.adapters[intent.action]
         return adapter.probe(intent, effect)
 
     def commit(self, effect: Effect, claim_status: str = "success") -> Dict[str, Any]:
+        self._ensure_live()
         state = self._effects.get(effect.effect_id)
         if state is None:
             raise NoEffect("unknown effect")

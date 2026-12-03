@@ -455,6 +455,9 @@ class Store:
         fact = str(fact)[:MAX_FACT]
         source = source if source in SOURCES else "agent"
         trust = trust if trust in TRUSTS else "unverified"
+        # A model/agent cannot promote its own output to human/verified trust.
+        if source == "agent" and trust != "unverified":
+            trust = "unverified"
         if not topic or not fact.strip():
             raise ValueError("topic and fact are required")
         parents = [str(p) for p in (parents or [])][:MAX_PARENTS]

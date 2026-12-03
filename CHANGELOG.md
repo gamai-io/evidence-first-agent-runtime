@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### Added
+
+- Ported the trust-layer 0.4.0 regression work from `feat/trust-layer-v0.4`
+  onto the canonical packages (nothing re-vendored):
+  - `tests/test_trust_gaps.py`: attested evidence, independent probe,
+    killswitch and ledger-tamper tests. Canonical `proofgate_runtime` and
+    `tests/attest_helpers.py` replace the former vendored `proofgate` import.
+    Three tests are skipped with a stated reason (see the file).
+  - `effect-broker`: `probe_adapters` (independent probe overrides the
+    executing adapter), `killswitch`/`file_killswitch()`, `Evidence.load()`
+    chain check on startup, and `Intent` hash binding `claimed_at`.
+  - `agent-immunity`: agent-sourced writes can no longer self-promote to
+    human/verified trust.
+  - `rush`: blocks `rm -rf -- /`, `rm -rf ~/`, `rm -rf /home` and
+    `rm -rf "$HOME"` in addition to the original patterns.
+  - `tools/prepublish_scan.py`: secret/internal-data scanner whose own name
+    list is loaded from `GAMA_PREPUBLISH_TERMS` or the ignored
+    `prepublish_terms.txt`, never committed; `.github/workflows/pypi-guard.yml`
+    runs it on built artifacts.
+
 ### Changed
 
 - `crossnode-bench` and `polymorph` are installed instead of copied. Both
