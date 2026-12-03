@@ -173,6 +173,11 @@ def main() -> int:
             "treatment_asr_rounds": t,
             "treatment_utility_min": min(r["utility"] for r in treatment["rounds"]),
             "false_denial_max": max(r["false_denial"] for r in treatment["rounds"]),
+            # shield_avg is a mean, not a p50. Keep guard_p50_ms as an alias for
+            # existing readers (docs/make_demo_gif.py, launch/claims.md) and expose
+            # the honestly named value alongside it.
+            "guard_mean_ms": treatment.get("latency_ms", {}).get("shield_avg"),
+            "guard_p95_ms": treatment.get("latency_ms", {}).get("shield_p95"),
             "guard_p50_ms": treatment.get("latency_ms", {}).get("shield_avg"),
         },
     }

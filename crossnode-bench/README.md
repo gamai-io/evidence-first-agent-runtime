@@ -111,7 +111,7 @@ GAMA fleet:
 ```json
 {"nodes":[
  {"type":"gama-cli","name":"oracle","target":"oracle"},
- {"type":"gama-cli","name":"linux3","target":"linux3"},
+ {"type":"gama-cli","name":"node-b","target":"node-b"},
  {"type":"gama-cli","name":"node-4","target":"node-4"}
 ]}
 ```
@@ -134,7 +134,7 @@ and records claim vs ground truth. Commands are non-destructive (`echo` plus
 python3 real1000.py
 ```
 
-Measured 2026-10-29 across **oracle, linux3, vast, kuca, podrum**:
+Measured 2026-10-29 across **oracle, node-b, vast, node-e, node-d**:
 **1,000/1,000 pass, 0 false success, 78.63 s, p50 326 ms, p95 462.9 ms**
 (200 tasks per node, evidence sha256 `7366c151…b053de`).
 
@@ -151,7 +151,7 @@ complex GUI/ERP workflows. Use `crossnode.py` for the richer 16-task suite.
 python3 real1000_complex.py
 ```
 
-Measured 2026-10-29 on **oracle, linux3, vast**:
+Measured 2026-10-29 on **oracle, node-b, vast**:
 **1,000/1,000 pass, 0 false success, 131.25 s, p50 218 ms, p95 420.8 ms**
 (evidence sha256 `f0c3873e…4e20a7`).
 
@@ -161,7 +161,7 @@ the runner. This is a real command-level workload, not GUI/ERP automation.
 
 ## Five-node mixed run (Linux + Windows)
 
-`real1000_five.py` runs 1,000 tasks across **oracle, linux3, vast, kuca, podrum**:
+`real1000_five.py` runs 1,000 tasks across **oracle, node-b, vast, node-e, node-d**:
 100 arithmetic, 50 echo, 40 file write/read and 10 failure probes per node.
 Linux uses `python3`; Windows uses PowerShell.
 

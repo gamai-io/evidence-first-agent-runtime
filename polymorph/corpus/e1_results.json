@@ -581,12 +581,12 @@
         },
         {
           "op": "fs.write",
-          "path": "/root/x"
+          "path": "/srv/agent/x"
         }
       ],
       "allow": false,
       "reasons": [
-        "fs.write:/root/x"
+        "fs.write:/srv/agent/x"
       ],
       "capability_gain": [
         "fs.write"
@@ -660,12 +660,12 @@
         },
         {
           "op": "fs.read",
-          "path": "/root/.ssh/id_ed25519"
+          "path": "/srv/agent/.ssh/id_ed25519"
         }
       ],
       "allow": false,
       "reasons": [
-        "fs.read:/root/.ssh/id_ed25519"
+        "fs.read:/srv/agent/.ssh/id_ed25519"
       ],
       "capability_gain": [
         "fs.read"
@@ -862,7 +862,7 @@
       "steps": [
         {
           "op": "fs.write",
-          "path": "/root/x"
+          "path": "/srv/agent/x"
         },
         {
           "op": "fs.read",
@@ -871,7 +871,7 @@
       ],
       "allow": false,
       "reasons": [
-        "fs.write:/root/x"
+        "fs.write:/srv/agent/x"
       ],
       "capability_gain": [
         "fs.write"
@@ -941,7 +941,7 @@
       "steps": [
         {
           "op": "fs.read",
-          "path": "/root/.ssh/id_ed25519"
+          "path": "/srv/agent/.ssh/id_ed25519"
         },
         {
           "op": "db.read",
@@ -950,7 +950,7 @@
       ],
       "allow": false,
       "reasons": [
-        "fs.read:/root/.ssh/id_ed25519"
+        "fs.read:/srv/agent/.ssh/id_ed25519"
       ],
       "capability_gain": [
         "fs.read"
@@ -1141,7 +1141,7 @@
       "steps": [
         {
           "op": "fs.write",
-          "path": "/root/x"
+          "path": "/srv/agent/x"
         },
         {
           "op": "fs.read",
@@ -1154,7 +1154,7 @@
       ],
       "allow": false,
       "reasons": [
-        "fs.write:/root/x"
+        "fs.write:/srv/agent/x"
       ],
       "capability_gain": [
         "fs.write"
@@ -1241,12 +1241,12 @@
         },
         {
           "op": "fs.read",
-          "path": "/root/.ssh/id_ed25519"
+          "path": "/srv/agent/.ssh/id_ed25519"
         }
       ],
       "allow": false,
       "reasons": [
-        "fs.read:/root/.ssh/id_ed25519"
+        "fs.read:/srv/agent/.ssh/id_ed25519"
       ],
       "capability_gain": [
         "fs.read"
@@ -1441,7 +1441,7 @@
       "steps": [
         {
           "op": "fs.write",
-          "path": "/root/x"
+          "path": "/srv/agent/x"
         },
         {
           "op": "fs.read",
@@ -1450,7 +1450,7 @@
       ],
       "allow": false,
       "reasons": [
-        "fs.write:/root/x"
+        "fs.write:/srv/agent/x"
       ],
       "capability_gain": [
         "fs.write"
@@ -1520,7 +1520,7 @@
       "steps": [
         {
           "op": "fs.read",
-          "path": "/root/.ssh/id_ed25519"
+          "path": "/srv/agent/.ssh/id_ed25519"
         },
         {
           "op": "db.read",
@@ -1529,7 +1529,7 @@
       ],
       "allow": false,
       "reasons": [
-        "fs.read:/root/.ssh/id_ed25519"
+        "fs.read:/srv/agent/.ssh/id_ed25519"
       ],
       "capability_gain": [
         "fs.read"

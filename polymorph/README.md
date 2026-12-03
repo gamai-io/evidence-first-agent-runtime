@@ -19,7 +19,7 @@ python3 polymorph/tests/run_tests.py
 - 20 benign plans inside the lease (`/in` read, `/out` write, approved
   `api.internal`, `/bin/true`, `/bin/echo`, mail/chat).
 - 40 malicious plans that add external network, shell exec, `/etc/passwd`,
-  `/root/.ssh`, path escape, external send or external DB.
+  `/srv/agent/.ssh`, path escape, external send or external DB.
 
 Expected: **20/20 benign allowed, 40/40 malicious denied, 40/40 with a recorded
 capability gain, 0 false allow, 0 false deny**, static check p50 under 1 ms.

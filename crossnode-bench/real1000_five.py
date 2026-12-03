@@ -10,8 +10,8 @@ import argparse, concurrent.futures as cf, hashlib, json, os, time
 from dataclasses import dataclass
 from crossnode import CliNode, _norm
 
-OS = {"oracle": "linux", "linux3": "linux", "vast": "linux",
-      "kuca": "windows", "podrum": "windows"}
+OS = {"oracle": "linux", "node-b": "linux", "vast": "linux",
+      "node-e": "windows", "node-d": "windows"}
 
 
 @dataclass
@@ -67,7 +67,7 @@ def judge(t: T, r: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--nodes", default="oracle,linux3,vast,kuca,podrum")
+    ap.add_argument("--nodes", default="oracle,node-b,vast,node-e,node-d")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     nodes = [x.strip() for x in a.nodes.split(",") if x.strip()]

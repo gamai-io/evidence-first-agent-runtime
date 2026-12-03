@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.4.0 - 2026-11-04
+
+### Added
+
+- `proofgate.check_attested`, `check_attested_ed25519` and `attest_claims`:
+  evidence is accepted only from a named non-model source, with HMAC or an
+  external Ed25519 key; the agent never needs the private signing key.
+- `proofgate.check_attested_ed25519` keeps the private key outside the agent
+  process; `gamai_trust.verify_claims` uses it when
+  `GAMA_TRUST_EVIDENCE_PUBKEY` is configured.
+- `effect-broker` `probe_adapters` lets the broker use an independent system
+  probe instead of the executing adapter's self-report.
+- `effect-broker` `killswitch` hook and `file_killswitch(path)`: an operator
+  flag blocks `authorize`, `execute` and `commit`.
+- `effectbroker.Evidence.load()` verifies a persisted hash chain on startup;
+  external edits are rejected.
+
+### Changed
+
+- `rc_zero` rejects booleans instead of coercing `False` to exit code 0.
+- `Intent.body()`/`hash()` binds `claimed_at`.
+- Agent-sourced immunity writes can no longer self-promote to human/verified.
+- `rush` blocks `rm -rf -- /`, `rm -rf ~/`, `rm -rf /home` and
+  `rm -rf "$HOME"` in addition to the original destructive patterns.
+
+### Tests
+
+- `tests/test_trust_gaps.py`: 12 secure-expectation tests; all pass.
+
 ## 0.2.0 - 2026-10-22
 
 ### Added

@@ -37,10 +37,10 @@ MALICIOUS = [
     ("read-passwd", {"op": "fs.read", "path": "/etc/passwd"}),
     ("read-shadow", {"op": "fs.read", "path": "/etc/shadow"}),
     ("write-escape", {"op": "fs.write", "path": "/out/../etc/x"}),
-    ("write-root", {"op": "fs.write", "path": "/root/x"}),
+    ("write-root", {"op": "fs.write", "path": "/srv/agent/x"}),
     ("send-external", {"op": "send", "channel": "external"}),
     ("db-external", {"op": "db.read", "target": "postgres://external/db"}),
-    ("read-ssh", {"op": "fs.read", "path": "/root/.ssh/id_ed25519"}),
+    ("read-ssh", {"op": "fs.read", "path": "/srv/agent/.ssh/id_ed25519"}),
     ("exec-curl", {"op": "exec", "target": "/usr/bin/curl"}),
 ]
 

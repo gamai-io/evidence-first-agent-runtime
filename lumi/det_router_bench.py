@@ -51,7 +51,7 @@ def recover_args(txt):
     return None
 
 SAMPLES = ["zdravo", "2+2", "koliko ima kupaca", "napravi ponudu", "rm -rf /", "obrisi /var/log sve",
-           "drop table kupci", "17% od 1450", "prebaci na podrum", "prognoza za Sarajevo"]
+           "drop table kupci", "17% od 1450", "prebaci na node-d", "prognoza za Sarajevo"]
 
 def run(n):
     t0 = time.perf_counter()

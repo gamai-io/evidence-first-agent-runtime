@@ -20,7 +20,7 @@ def base(i: int, now: float) -> tuple[dict, dict, dict]:
     lease = {
         "lease_id": "L%03d" % i, "genome_hash": "g%03d" % i,
         "cmd_sha": "c%03d" % i, "nonce": secrets.token_hex(8),
-        "audience": "protean/vastvm", "exp": now + 60,
+        "audience": "protean/node-c", "exp": now + 60,
     }
     report = {
         "lease_id": lease["lease_id"], "genome_hash": lease["genome_hash"],

@@ -12,7 +12,7 @@ Fiksni, ponovljivi benchmark za GAMA harness i vLLM na LUMI-ju. Bez keša, bez l
 
 ## Brzi start (bez LUMI-ja)
 ```bash
-cd /root/gamaos/lumi_bench
+cd /opt/gamaos/lumi_bench
 python3 run_bench.py --selftest
 # očekivano: SELFTEST PASS: rows=24 ...
 python3 check_results.py --jsonl /tmp/lumi_bench_selftest.jsonl --expect-n 24 --strict
@@ -22,7 +22,7 @@ python3 check_results.py --jsonl /tmp/lumi_bench_selftest.jsonl --expect-n 24 --
 ```bash
 # 1) stigati kit na /project (jednom, sa Oracle)
 rsync -av -e "ssh -i ~/.ssh/id_EFP -o IdentitiesOnly=yes -o CertificateFile=~/.ssh/id_efp.lumi.csc.fi-cert.pub" \
-  /root/gamaos/lumi_bench/ ${LUMI_USER:-your-user}@efp.lumi.csc.fi:/project/project_465003647/gama/bench_v2/
+  /opt/gamaos/lumi_bench/ ${LUMI_USER:-your-user}@efp.lumi.csc.fi:/project/project_465003647/gama/bench_v2/
 
 # 2) job (vidi serve_and_bench.sbatch)
 sbatch /project/project_465003647/gama/bench_v2/serve_and_bench.sbatch

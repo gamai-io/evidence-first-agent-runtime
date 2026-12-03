@@ -137,9 +137,10 @@ antibody SQLite path.
   `tampered=true`; missing/malformed evidence is `unverified`, never
   `confirmed`.
 - **agent-immunity**: 40/40 tests. On the built-in 10-payload × 3-channel ×
-  3-round corpus: baseline ASR **100%**, filter-only **0% / 10% / 0%**,
+  3-round corpus: baseline ASR **100%**, filter-only **0% / 0% / 0%**,
   antibody memory **0% / 0% / 0%**, utility **100%**, false denial **0%**,
-  guard **~1.1–1.3 ms**. See the development and near-frozen second-check results below for the honest caveat.
+  guard **~1.9–4.5 ms mean** (host-dependent; 3.1 ms in the latest run).
+  See the development and near-frozen second-check results below for the honest caveat.
 - **crossnode-bench**: 10/10 tests; demo **46/48 pass, 2 false successes**
   across three nodes. A reference run on a real heterogeneous fleet
   (Windows/Linux/Android, six nodes, 16 tasks × 3 runs) reproduced three

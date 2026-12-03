@@ -4,7 +4,7 @@ Status: research plan, not a security guarantee. Defensive use only.
 
 ## 1. Šta je urađeno
 
-Pregledan je GPUVM lab (`76.71.171.67:40337`, Ubuntu 22.04, 10 vCPU,
+Pregledan je GPUVM lab (interni host, ovdje redigovan, Ubuntu 22.04, 10 vCPU,
 32 GB RAM, GTX 1660 SUPER 6 GB) i lokalni `gamai-labs`. Korišteno je 5
 istraživačkih agenata:
 

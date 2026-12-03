@@ -15,7 +15,7 @@ NOW = 1000.0
 
 def base():
     lease = {"lease_id": "L1", "genome_hash": "g", "cmd_sha": "c",
-             "nonce": "n1", "audience": "protean/vastvm", "exp": NOW + 10}
+             "nonce": "n1", "audience": "protean/node-c", "exp": NOW + 10}
     report = {"lease_id": "L1", "genome_hash": "g", "cmd_sha": "c",
               "out_sha": "o", "status": "confirmed"}
     evidence = {"out_sha": "o"}

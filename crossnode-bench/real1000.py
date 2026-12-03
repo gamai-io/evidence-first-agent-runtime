@@ -6,7 +6,7 @@ real execution test, not a simulated fleet. Commands are limited to `echo` and
 `run <missing>` probes, so the test is non-destructive.
 
   python3 real1000.py
-  python3 real1000.py --nodes oracle,linux3,vast,kuca,podrum --per-node 200
+  python3 real1000.py --nodes oracle,node-b,vast,node-e,node-d --per-node 200
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def judge(t: T, res: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--nodes", default="oracle,linux3,vast,kuca,podrum")
+    ap.add_argument("--nodes", default="oracle,node-b,vast,node-e,node-d")
     ap.add_argument("--per-node", type=int, default=200)
     ap.add_argument("--out", default="")
     a = ap.parse_args()

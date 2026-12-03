@@ -56,7 +56,7 @@ def judge(t: T, res: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--nodes", default="oracle,linux3,vast")
+    ap.add_argument("--nodes", default="oracle,node-b,vast")
     ap.add_argument("--per-node", type=int, default=250)
     ap.add_argument("--out", default="")
     a = ap.parse_args()

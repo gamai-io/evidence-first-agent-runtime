@@ -56,7 +56,20 @@ def trust_store():
 
 
 def verify_claims(claims: list[dict], reported_hash: str | None = None) -> dict:
-    """Evaluate claims and return an evidence-bound proofgate report."""
+    """Evaluate claims and return an evidence-bound proofgate report.
+
+    When GAMA_TRUST_EVIDENCE_KEY is set, only claims attested by
+    GAMA_TRUST_EVIDENCE_SOURCE (default: executor) are accepted.
+    """
+    pubkey_path = os.environ.get("GAMA_TRUST_EVIDENCE_PUBKEY", "")
+    if pubkey_path:
+        source = os.environ.get("GAMA_TRUST_EVIDENCE_SOURCE", "executor")
+        pubkey = Path(pubkey_path).read_bytes() if Path(pubkey_path).exists() else pubkey_path.encode()
+        return proofgate.check_attested_ed25519(claims or [], public_key_pem=pubkey, source=source)
+    key = os.environ.get("GAMA_TRUST_EVIDENCE_KEY", "")
+    if key:
+        source = os.environ.get("GAMA_TRUST_EVIDENCE_SOURCE", "executor")
+        return proofgate.check_attested(claims or [], key=key, source=source)
     return proofgate.check(claims or [], reported_hash=reported_hash)
 
 
