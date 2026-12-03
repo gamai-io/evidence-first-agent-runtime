@@ -21,6 +21,32 @@ import zipfile
 HIGH = "BLOCK"
 MED = "WARN"
 
+def _own_terms() -> str:
+    """Internal hostnames/schema names, from `GAMA_PREPUBLISH_TERMS` (comma list) or `prepublish_terms.txt`.
+
+    Neither is committed. With no terms the rule matches nothing; secret, token, e-mail and private-IP
+    rules still run.
+    """
+    import os
+    terms = []
+    env = os.environ.get("GAMA_PREPUBLISH_TERMS", "").strip()
+    if env:
+        terms = [t.strip() for t in env.split(",") if t.strip()]
+    else:
+        try:
+            with open("prepublish_terms.txt", encoding="utf-8") as fh:
+                terms = [line.strip() for line in fh
+                         if line.strip() and not line.strip().startswith("#")]
+        except OSError:
+            pass
+    if not terms:
+        return r"(?!)"
+    return r"(?i)\b(" + "|".join(re.escape(t) for t in terms) + r")\b"
+
+
+_OWN_TERMS = _own_terms()
+
+
 RULES = [
     (HIGH, "private key block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     (HIGH, "openai/anthropic key", re.compile(r"\bsk-(ant-)?[A-Za-z0-9_-]{20,}")),
@@ -32,9 +58,9 @@ RULES = [
     (HIGH, "assigned secret literal",
      re.compile(r"(?i)\b(api_key|apikey|secret|password|passwd|token)\b\s*[:=]\s*[\"'][^\"'\s]{12,}[\"']")),
     (HIGH, "internal absolute path", re.compile(r"/(root|home/[a-z0-9._-]+)/")),
-    (HIGH, "internal host name",
-     re.compile(r"(?i)\b(vmlab|dispecer|podrum|kuca|vastvm|linux3)\b")),
-    (HIGH, "customer schema", re.compile(r"(?i)\b(vp2026|mp2026|kupdob)\b")),
+    # Your own internal names are loaded at runtime, never committed: a scanner that ships the list of
+    # names it considers secret is the leak it is trying to prevent (2026-12-03).
+    (HIGH, "internal name", re.compile(_OWN_TERMS)),
     (MED, "customer word", re.compile(r"(?i)\bkupac\b")),
     (MED, "non-example email", re.compile(r"\b[A-Za-z0-9._%+-]+@(?!example\.)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
     (MED, "private ip", re.compile(r"\b(192\.168\.\d+\.\d+|10\.\d{1,3}\.\d{1,3}\.\d{1,3})\b")),

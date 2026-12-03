@@ -29,3 +29,6 @@ tenants.json
 .git-credentials
 __pycache__/
 *.pyc
+
+# internal names for tools/prepublish_scan.py - never committed
+prepublish_terms.txt
