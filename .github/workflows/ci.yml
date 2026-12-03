@@ -65,7 +65,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Editable install (pulls the pinned packages)
-        run: python -m pip install -e .
+        run: |
+          python -m pip install -e .
+          # the test suite exercises the Ed25519 attestation path, which is an optional extra upstream
+          python -m pip install "cryptography>=42"
       - name: Import and demo
         run: python -c "import gamai_trust; r=gamai_trust.demo(); assert r['proofgate']['counts']=={'confirmed':10,'refuted':2,'unverified':0}; print('package demo ok')"
       - name: MCP selftest
